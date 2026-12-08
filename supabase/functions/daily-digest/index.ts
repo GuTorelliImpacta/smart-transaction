@@ -6,7 +6,8 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 Deno.serve(async (req) => {
-  if (req.headers.get('authorization') !== `Bearer ${Deno.env.get('CRON_SECRET')}`) {
+  const secret = Deno.env.get('CRON_SECRET');
+  if (!secret || req.headers.get('authorization') !== `Bearer ${secret}`) {
     return new Response('unauthorized', { status: 401 });
   }
   const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
