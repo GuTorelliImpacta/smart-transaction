@@ -8,7 +8,7 @@ export const signupSchema = z.object({
   full_name: z.string().trim().min(2, 'Como podemos te chamar?').max(120),
   email,
   password,
-  accept_terms: z.literal('on', { error: 'Aceite os termos para continuar.' }),
+  accept_terms: z.literal(true, { error: 'Aceite os termos para continuar.' }),
 });
 export const recoverSchema = z.object({ email });
 export const resetPasswordSchema = z.object({ password });
