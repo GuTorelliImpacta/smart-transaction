@@ -57,6 +57,8 @@ export function parseDecimal(input: string | number | null | undefined): number 
     s = s.replace(',', '.');
   } else if (lastDot > -1 && s.indexOf('.') !== lastDot) {
     s = s.replace(/\./g, ''); // vários pontos = milhar
+  } else if (lastDot > -1 && /^-?[1-9]\d{0,2}\.\d{3}$/.test(s)) {
+    s = s.replace('.', ''); // "1.234" no Brasil é mil duzentos e trinta e quatro
   }
   const n = Number(s);
   return Number.isFinite(n) ? n : null;
