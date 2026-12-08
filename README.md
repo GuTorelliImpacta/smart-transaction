@@ -17,7 +17,7 @@ Depois gere os tipos: `npm run db:types` (local) ou, para o projeto remoto,
 `npx supabase gen types typescript --project-id nanejhcwoojhcrjxqgrv > types/database.ts`.
 
 **Projeto remoto:** `smart-transaction` (`nanejhcwoojhcrjxqgrv`, região `sa-east-1`) — URL
-`https://nanejhcwoojhcrjxqgrv.supabase.co`. As migrations 01–06 já estão aplicadas nele, a Edge Function `daily-digest`
+`https://nanejhcwoojhcrjxqgrv.supabase.co`. As migrations 01–07 já estão aplicadas nele, a Edge Function `daily-digest`
 está publicada (`verify_jwt=false`; a autenticação é o `CRON_SECRET`) e o bucket `product-images` existe.
 
 | Migration | Conteúdo |
@@ -28,6 +28,7 @@ está publicada (`verify_jwt=false`; a autenticação é o `CRON_SECRET`) e o bu
 | `…04_storage` | bucket privado `product-images` + policies |
 | `…05_access_team_digest` | `org_access`, `list_members`, `digest_targets` |
 | `…06_harden_search_path` | `search_path` fixo nas 3 funções apontadas pelo advisor |
+| `…07_user_delete_fks` | `created_by`/`invited_by` com `on delete set null` (excluir conta não trava) |
 
 Princípios: saldo só muda pelas RPCs; `stock_movements` é imutável (correção = estorno); operador nunca recebe custo
 (tabelas base bloqueadas, views com colunas de custo nulas); toda escrita checa assinatura (modo leitura).
